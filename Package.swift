@@ -4,12 +4,10 @@
 import PackageDescription
 
 let checksumForShield = "595b5e630c5c78b0a3f740b30a0039bc3444749ae95ce5cabd9bf82f05441b31"
-let checksumForFP = "6c09a037218dc8ac10233d334de4dcdc4832fbf5f057c60ee8932d30d551190f"
-let checksumForIDWiseNFC = "f48f8d5a0c2db5d48c454901aab2db28f07c2fddab6e05715b1e518f7e57ccfa"
+let checksumForIDWiseNFC = "0c7c1287f4644864931fadd15cbad0a0377bc857273828790773a8165ab76f41"
 
 let shieldVersion = "1-5-57"
-let fpVersion = "2.13.0"
-let idwiseNFCSDKVersion = "7.2.0"
+let idwiseNFCSDKVersion = "7.2.2"
 
 let package = Package(
     name: "IDWiseNFC",
@@ -26,7 +24,8 @@ let package = Package(
        // Adding external SPM dependencies
        .package(url: "https://github.com/regulaforensics/DocumentReader-Swift-Package.git", exact: "7.5.4221"),
        .package(url: "https://github.com/regulaforensics/DocumentReaderMRZRFID-Swift-Package.git", exact: "7.5.11018"),
-       .package(url: "https://github.com/krzyzanowskim/OpenSSL.git", exact: "3.3.1000")
+       .package(url: "https://github.com/krzyzanowskim/OpenSSL.git", exact: "3.6.2000"),
+       .package(url: "https://github.com/fingerprintjs/fingerprintjs-pro-ios.git", "2.12.0"..<"3.0.0")
    ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -35,11 +34,6 @@ let package = Package(
             name: "ShieldFraud",
             url: "https://s3.amazonaws.com/cashshield-sdk/shield-ptr-ios-swift-\(shieldVersion).zip",
             checksum: checksumForShield
-        ),
-        .binaryTarget(
-            name: "FingerprintPro",
-            url: "https://fpjs-public.s3.amazonaws.com/ios/\(fpVersion)/FingerprintPro-\(fpVersion)-\(checksumForFP).xcframework.zip",
-            checksum: checksumForFP
         ),
         .binaryTarget(
             name: "IDWiseNFC",
@@ -52,8 +46,8 @@ let package = Package(
             name: "IDWiseNFCTarget",
             dependencies: [
                 "IDWiseNFC",         // Binary Target
-                "FingerprintPro",    // Binary Target
                 "ShieldFraud",
+                .product(name: "FingerprintPro", package: "fingerprintjs-pro-ios"),
                 .product(name: "DocumentReader", package: "DocumentReader-Swift-Package"),
                 .product(name: "MRZRFID", package: "DocumentReaderMRZRFID-Swift-Package"),
                 .product(name: "OpenSSL", package: "OpenSSL")
