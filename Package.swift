@@ -4,10 +4,10 @@
 import PackageDescription
 
 let checksumForShield = "595b5e630c5c78b0a3f740b30a0039bc3444749ae95ce5cabd9bf82f05441b31"
-let checksumForIDWiseNFC = "7964455a725a6f7fae7ce45dbd4245b04e11853efb41f64aedcf4a18aaba1316"
+let checksumForIDWiseNFC = "090db0753513b3a146582a8d1cd8b9594cd0b32956825b5f2d20313f1d9750d9"
 
 let shieldVersion = "1-5-57"
-let idwiseNFCSDKVersion = "7.2.3"
+let idwiseNFCSDKVersion = "7.2.4"
 
 let package = Package(
     name: "IDWiseNFC",
